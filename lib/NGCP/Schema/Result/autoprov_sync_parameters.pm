@@ -22,13 +22,13 @@ __PACKAGE__->add_columns(
   {
     data_type => "enum",
     default_value => "http",
-    extra => { list => ["http","redirect_panasonic","redirect_yealink","redirect_polycom","redirect_snom","redirect_grandstream"] },
+    extra => { list => ["http","redirect_panasonic","redirect_yealink","redirect_polycom","redirect_snom","redirect_grandstream","redirect_grandstream_gdms"] },
     is_nullable => 0,
   },
   "parameter_name",
   {
     data_type => "enum",
-    extra => { list => ["sync_uri","sync_method","sync_params","security_handler","profile","cid","key","product_family"] },
+    extra => { list => ["sync_uri","sync_method","sync_params","security_handler","profile","cid","key","product_family","client_id","client_secret","server","org_id","site_id"] },
     is_nullable => 1,
   },
   "parameter_constraint",

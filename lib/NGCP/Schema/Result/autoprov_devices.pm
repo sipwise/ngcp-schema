@@ -47,7 +47,7 @@ __PACKAGE__->add_columns(
   {
     data_type => "enum",
     default_value => "http",
-    extra => { list => ["http","redirect_panasonic","redirect_yealink","redirect_polycom","redirect_snom","redirect_grandstream", "redirect_ale", "none"] },
+    extra => { list => ["http","redirect_panasonic","redirect_yealink","redirect_polycom","redirect_snom","redirect_grandstream", "redirect_ale", "none", "redirect_grandstream_gdms"] },
     is_nullable => 1,
   },
   "bootstrap_uri",
