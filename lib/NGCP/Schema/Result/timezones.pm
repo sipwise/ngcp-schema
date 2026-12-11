@@ -11,24 +11,19 @@ __PACKAGE__->load_components(
   "Helper::Row::ToJSON",
   "+NGCP::Schema::InflateColumn::DateTime::EpochMicro",
 );
-__PACKAGE__->table_class('DBIx::Class::ResultSource::View');
-__PACKAGE__->table("timezones");
 
+__PACKAGE__->table("billing.v_timezones");
 
 __PACKAGE__->add_columns(
-  "id",
-  {
-    data_type => "integer",
-    extra => { unsigned => 1 },
-    is_nullable => 0,
-  },
   "name",
   {
-    data_type => "varchar",
-    size      => 80,
+    data_type => "char",
+    size      => 64,
     is_nullable => 0,
   },
 );
+
+__PACKAGE__->set_primary_key("name");
 
 sub TO_JSON {
     my ($self) = @_;
@@ -37,17 +32,4 @@ sub TO_JSON {
     };
 }
 
-my $timezones_sql = 'SELECT @rc:=@rc+1 as id, t.name FROM (' .
-                    (join " UNION ALL ",
-                        map { sprintf "SELECT '%s' as name", $_ }
-                            DateTime::TimeZone->all_names) .
-                    ') t, (SELECT @rc:=0) as cnt';
-
-__PACKAGE__->set_primary_key("name");
-
-__PACKAGE__->result_source_instance->is_virtual(1);
-
-__PACKAGE__->result_source_instance->view_definition($timezones_sql);
-
 1;
-
